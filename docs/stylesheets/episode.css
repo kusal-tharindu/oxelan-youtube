@@ -64,7 +64,7 @@
   line-height: 1.6;
   color: var(--md-default-fg-color--light);
 }
-.md-typeset .ox-ep-meta {
+.md-typeset ul.ox-ep-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -72,7 +72,7 @@
   padding: 0;
   list-style: none;
 }
-.md-typeset .ox-ep-meta li {
+.md-typeset ul.ox-ep-meta li {
   margin: 0;
   padding: 0.2rem 0.65rem;
   border: 1px solid var(--ox-line);
@@ -546,7 +546,6 @@
 .ox-ep__s[data-s="soon"] { border-color: var(--gold-line); color: var(--gold); }
 
 /* ---------- video embed ---------- */
-.ox-video { margin: 2.5rem 0 1rem; }
 .ox-eyebrow {
   margin: 0 0 0.5rem;
   font-size: 0.62rem;
@@ -567,11 +566,15 @@
 /* ==========================================================
    Studio mode
    ========================================================== */
-.ox-studio-btn {
+.ox-dock {
   position: fixed;
   right: 1rem;
   bottom: 1rem;
   z-index: 5;
+  display: flex;
+  gap: 0.4rem;
+}
+.ox-studio-btn {
   padding: 0.45rem 0.8rem;
   border: 1px solid var(--gold-line);
   border-radius: 999px;
@@ -601,7 +604,7 @@ body.ox-studio .md-footer,
 body.ox-studio .md-top,
 body.ox-studio .md-content__button,
 body.ox-studio .md-source-file,
-body.ox-studio .ox-studio-btn,
+body.ox-studio .ox-dock,
 body.ox-studio .ox-video { display: none !important; }
 body.ox-studio .md-main__inner { margin-top: 0; }
 body.ox-studio .md-grid { max-width: 72rem; }
@@ -663,6 +666,151 @@ body.ox-studio.ox-pointer-on .ox-pointer.click::after {
 }
 @keyframes ox-ping { to { transform: scale(2); opacity: 0; } }
 
+
+.ox-studio-btn--present::before { display: none; }
+.ox-studio-btn--present { color: #1a1305; background: var(--gold); border-color: var(--gold); }
+.ox-studio-btn--present:hover { background: var(--gold-bright); }
+
+/* "Present this page" under the episode meta */
+.md-typeset .ox-present-start {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.6rem;
+  background: linear-gradient(180deg, #e2b955, var(--gold));
+  color: #1a1305;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(212, 168, 67, 0.25);
+}
+.md-typeset .ox-present-start:hover { background: linear-gradient(180deg, #f0c766, #dcb04c); }
+
+/* ⛶ button on each section heading */
+.md-typeset .ox-present-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-left: 0.5em;
+  padding: 0;
+  border: 1px solid var(--ox-line);
+  border-radius: 0.4em;
+  background: var(--ox-card);
+  color: var(--md-default-fg-color--light);
+  vertical-align: middle;
+  font-size: 0.6em;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+}
+.md-typeset .ox-present-btn svg { width: 1em; height: 1em; }
+.md-typeset h2:hover .ox-present-btn,
+.md-typeset .ox-present-btn:focus-visible { opacity: 1; }
+.md-typeset .ox-present-btn:hover { color: var(--gold); border-color: var(--gold); opacity: 1; }
+body.ox-studio .ox-present-btn,
+body.ox-studio .ox-present-start { display: none; }
+
+/* ==========================================================
+   Present mode: one section per screen
+   ========================================================== */
+body.ox-present .md-header,
+body.ox-present .md-tabs,
+body.ox-present .md-sidebar,
+body.ox-present .md-footer,
+body.ox-present .md-top,
+body.ox-present .md-content__button,
+body.ox-present .md-source-file,
+body.ox-present .ox-dock,
+body.ox-present .ox-hud,
+body.ox-present .ox-present-btn,
+body.ox-present .ox-present-start,
+body.ox-present .md-typeset .headerlink { display: none !important; }
+body.ox-present .md-content__inner > :not(.ox-scene.is-current) { display: none !important; }
+body.ox-present .md-main__inner { margin-top: 0; }
+body.ox-present .md-grid { max-width: 76rem; }
+body.ox-present .md-content { max-width: 100%; }
+body.ox-present .md-content__inner { margin: 0 auto; padding: 0 3rem; }
+body.ox-present .md-content__inner::before { display: none; }
+body.ox-present .md-typeset { font-size: calc(0.8rem * var(--ox-zoom)); }
+body.ox-present .md-typeset .ox-widget { font-size: calc(0.78rem * var(--ox-zoom)); }
+body.ox-present .ox-scene.is-current {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 3rem 0 5rem;
+  box-sizing: border-box;
+}
+body.ox-present .ox-scene.is-current > :first-child { margin-top: 0; }
+body.ox-present .md-typeset h2 { margin-top: 0; font-size: 1.9em; }
+body.ox-present .ox-scene.ox-enter { animation: ox-enter 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes ox-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ox-present .ox-scene.ox-enter { animation: none; }
+}
+
+/* Bottom bar: appears on key press or when the mouse nears the bottom */
+.ox-pbar { display: none; }
+body.ox-present .ox-pbar {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 92vw;
+  padding: 0.35rem 0.5rem 0.5rem;
+  border: 1px solid var(--ox-line);
+  border-radius: 0.8rem;
+  background: rgba(11, 13, 20, 0.9);
+  color: var(--text-muted);
+  font: 500 0.7rem/1.3 var(--md-text-font-family, sans-serif);
+  transform: translate(-50%, 0.5rem);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+}
+body.ox-present .ox-pbar.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.ox-pbar button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--ox-line);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #fff;
+  font: 600 1rem/1 var(--md-text-font-family, sans-serif);
+  cursor: pointer;
+}
+.ox-pbar button:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.ox-pbar button:disabled { opacity: 0.3; cursor: default; }
+.ox-pbar .ox-pbar__x { font-size: 0.8rem; margin-left: 0.4rem; }
+.ox-pbar__n { font-weight: 800; color: var(--gold); white-space: nowrap; }
+.ox-pbar__t { max-width: 26rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-weight: 600; }
+.ox-pbar__track {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ox-line);
+  overflow: hidden;
+}
+.ox-pbar__fill { display: block; height: 100%; background: var(--gold); transition: width 0.3s; }
+
+/* Video right under the episode title */
+.md-typeset .ox-video,
+.ox-video { margin: 0 0 2rem; }
+body.ox-studio .ox-video { display: none !important; }
+
 /* ---------- responsive ---------- */
 @media screen and (max-width: 600px) {
   .md-typeset .ox-ep-hero h1 { font-size: 1.8rem; }
@@ -673,6 +821,8 @@ body.ox-studio.ox-pointer-on .ox-pointer.click::after {
   .ox-chart__grid text { font-size: 20px; }
   .ox-w__controls { padding: 1em; }
   .ox-hud__keys { display: none; }
+  body.ox-present .md-content__inner { padding: 0 1rem; }
+  body.ox-present .md-typeset h2 { font-size: 1.4em; }
   .md-typeset a.ox-ep { grid-template-columns: 2.6rem 1fr; }
   .ox-ep__n { height: 2.6rem; font-size: 1rem; }
   .ox-ep__s { grid-column: 2; justify-self: start; }
@@ -680,3 +830,8 @@ body.ox-studio.ox-pointer-on .ox-pointer.click::after {
 @media print {
   .ox-studio-btn, .ox-hud { display: none !important; }
 }
+
+/* Callouts readable on a full screen */
+body.ox-present .md-typeset .admonition,
+body.ox-studio .md-typeset .admonition { font-size: calc(0.72rem * var(--ox-zoom)); }
+.ox-scene + .ox-video { margin-top: 1.5rem; }

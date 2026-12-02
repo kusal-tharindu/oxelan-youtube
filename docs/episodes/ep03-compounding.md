@@ -56,6 +56,12 @@ Time in the market matters more than the amount
 <small>At 10% a year, money doubles about every 7.2 years (rule of 72). Ten extra years is more than one extra doubling.</small>
 </div>
 
+!!! warning "Key rule to remember"
+    Ten years of delay can't easily be fixed by investing more later. In this example, Amal put in only **Rs. 1.2 million** more, yet ended **about Rs. 24.7 million** ahead.
+
+!!! tip "Doubling benchmark"
+    At 10% a year, money doubles about every **7.2 years**. From 25 to 60 that is almost **5 doublings**. From 35 to 60, about **3.5**.
+
 ## 5. What this means for you
 
 - **Start small, start now.** Rs. 2,000 a month at 25 can beat Rs. 5,000 a month started much later.

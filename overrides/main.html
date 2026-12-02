@@ -7,7 +7,7 @@
 {% endblock %}
 
 {#- Episode pages: set `youtube_id` in the front matter after the video is
-    published and the embedded player appears at the end of the page. -#}
+    published. The player is moved under the episode title by studio.js. -#}
 {% block content %}
   {{ super() }}
   {% if page.meta and page.meta.youtube_id %}

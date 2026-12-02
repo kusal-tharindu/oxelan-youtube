@@ -57,6 +57,13 @@ Change the FD rate, the tax, and inflation. Watch the real gain turn negative.
     - Set **inflation to 2%**. The same FD now looks much better.
     - Look at **FD rate needed to break even**. That is the minimum rate before tax that only protects your buying power.
 
+!!! tip "Break-even benchmark"
+    With **8% inflation** and **10% tax** on interest, an FD must pay at least **8.9%** just to keep your buying power.
+
+    <span class="ox-num-hl">Break-even FD rate = Inflation ÷ (1 − tax rate)</span>
+
+    Below that rate, you are getting poorer in real terms.
+
 ## 4. The rule to remember
 
 <div class="ox-formula">
@@ -64,7 +71,7 @@ Real return ≈ Net interest rate − Inflation
 <small>Net interest rate = FD rate × (1 − tax rate). The calculator also shows the exact figure: (1 + net) ÷ (1 + inflation) − 1.</small>
 </div>
 
-!!! warning "Key rule"
+!!! warning "Key rule to remember"
     If inflation is **higher** than your net bank payout, your buying power **falls**, even while the rupee balance rises.
 
 ## 5. What this means for you

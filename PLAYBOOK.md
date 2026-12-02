@@ -90,6 +90,21 @@ The site has no analytics yet. To count page visits from your videos:
 
 The `utm_` tags in the YouTube description links then show how many visitors came from each episode.
 
+## Present mode (one section per screen)
+
+Click **▶ Present** (bottom right), **▶ Present this page** (under the title), or the **⛶** button next to any section heading. That section opens full screen with nothing else on screen.
+
+| Key | Action |
+| :-- | :-- |
+| → PageDown J | Next section |
+| ← PageUp K | Previous section |
+| Home / End | First / last section |
+| L | Pointer ring on or off |
+| + − 0 | Zoom in, zoom out, reset |
+| Esc | Back to the page, at the same section |
+
+Moving the mouse to the bottom of the screen shows a bar with ‹ › and ✕ buttons. Sliders and quizzes keep working while presenting.
+
 ## Studio mode keys
 
 | Key | Action |

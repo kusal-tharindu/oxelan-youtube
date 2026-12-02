@@ -37,6 +37,9 @@ Emergency fund = Essential monthly costs × Months of cover
 <small>Essential costs are the things you must pay even if your income stops: housing, food, bills, transport, loan payments.</small>
 </div>
 
+!!! warning "Key rule to remember"
+    Build the emergency fund **before** you invest for the long term. Keep it **safe**, **quick to reach**, and **separate** from your everyday money.
+
 How many months?
 
 | Your situation | A common target |

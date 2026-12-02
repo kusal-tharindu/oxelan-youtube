@@ -57,6 +57,9 @@ Years for prices to double ≈ 72 ÷ inflation rate
 <small>At 6% inflation, prices double in about 72 ÷ 6 = 12 years. At 12%, about 6 years.</small>
 </div>
 
+!!! warning "Key rule to remember"
+    Cash loses buying power every year that prices rise. At **6% inflation**, money kept in cash loses **half** its value in about **12 years**.
+
 The same rule works the other way: at 6% inflation, your cash loses **half its buying power** in about 12 years.
 
 ## 5. What this means for you

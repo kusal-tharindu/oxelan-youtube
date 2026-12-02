@@ -58,6 +58,12 @@ Final value = What you put in + Growth
 <small>Over short periods, what you put in matters most. Over long periods, growth takes over.</small>
 </div>
 
+!!! tip "15-year benchmark"
+    Rs. 10,000 a month for 15 years is **Rs. 1.8 million** put in. At an assumed 12% it grows to about **Rs. 5 million**. At 4%, about **Rs. 2.5 million**.
+
+!!! danger "Remember the risk"
+    The 12% line is an average assumption. Equity funds can fall **30% or more** in a bad year. Only invest money you won't need for a long time.
+
 ## 5. What this means for you
 
 - **The habit matters most.** A fixed monthly amount, every month, beats waiting for a big lump sum.

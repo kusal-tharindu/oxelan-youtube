@@ -18,7 +18,7 @@ pip install -r requirements.txt
 mkdocs serve
 ```
 
-Open http://127.0.0.1:8000. Press **Shift+S** on any page for studio mode.
+Open http://127.0.0.1:8000. Click **▶ Present** for one section per screen, or press **Shift+S** for studio mode (see PLAYBOOK.md).
 
 ## Add an episode
 
@@ -34,10 +34,10 @@ This creates the page from `templates/episode.md` and adds it to the menu, the e
 | :-- | :-- |
 | `docs/episodes/` | One Markdown page per episode |
 | `docs/javascripts/widgets.js` | Calculators and the quick-check quiz |
-| `docs/javascripts/studio.js` | Studio mode for recording |
+| `docs/javascripts/studio.js` | Present mode and Studio mode for recording |
 | `docs/stylesheets/episode.css` | Styles for episodes, widgets, and studio mode |
 | `docs/stylesheets/extra.css` | Site theme (shared with ETF Guide LK) |
-| `overrides/main.html` | Adds the YouTube player when `youtube_id` is set |
+| `overrides/main.html` | Adds the YouTube player (under the title) when `youtube_id` is set |
 | `templates/episode.md` | Starting point for new episodes |
 | `scripts/new_episode.py` | Creates and registers a new episode |
 
