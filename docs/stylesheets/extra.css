@@ -1,0 +1,453 @@
+/* ==========================================================
+   Navy-black & muted gold theme
+   ========================================================== */
+
+:root {
+  --gold: #d4a843;          /* main gold */
+  --gold-bright: #fcd34d;   /* highlights */
+  --gold-soft: rgba(212, 168, 67, 0.15);
+  --gold-line: rgba(212, 168, 67, 0.35);
+  --ink: #07080d;           /* page background */
+  --ink-2: #0b0d14;         /* header, footer */
+  --ink-3: #0f111a;         /* cards, code */
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-line: rgba(255, 255, 255, 0.07);
+  --text: #e5e7eb;
+  --text-muted: #9ca3af;
+}
+
+/* Header: navy with gold accents */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--ink-2);
+  --md-primary-fg-color--light: var(--ink-3);
+  --md-primary-fg-color--dark: var(--ink);
+  --md-primary-bg-color: var(--text);
+  --md-primary-bg-color--light: var(--text-muted);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--gold-bright);
+  --md-accent-fg-color--transparent: var(--gold-soft);
+  --md-accent-bg-color: var(--ink);
+  --md-accent-bg-color--light: rgba(7, 8, 13, 0.7);
+}
+
+/* Dark scheme (default) */
+[data-md-color-scheme="slate"] {
+  --md-hue: 230;
+  --md-default-bg-color: var(--ink);
+  --md-default-fg-color: rgba(229, 231, 235, 0.9);
+  --md-default-fg-color--light: var(--text-muted);
+  --md-default-fg-color--lighter: rgba(156, 163, 175, 0.5);
+  --md-default-fg-color--lightest: var(--glass-line);
+  --md-typeset-color: var(--text);
+  --md-typeset-a-color: var(--gold);
+  --md-code-bg-color: var(--ink-3);
+  --md-footer-bg-color: var(--ink-2);
+  --md-footer-bg-color--dark: var(--ink);
+}
+
+/* Soft corner glows behind the page */
+body[data-md-color-scheme="slate"] {
+  background:
+    radial-gradient(900px 500px at 0% 0%, rgba(79, 70, 229, 0.18), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(212, 168, 67, 0.10), transparent 60%),
+    var(--ink);
+  background-attachment: fixed;
+}
+
+[data-md-color-scheme="slate"] .md-main,
+[data-md-color-scheme="slate"] .md-container {
+  background: transparent;
+}
+
+/* Sticky sidebar titles: no solid strip over the glow (desktop only;
+   the mobile drawer keeps its own background) */
+@media screen and (min-width: 76.25em) {
+  body[data-md-color-scheme="slate"] .md-sidebar .md-nav__title {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+/* Light scheme: warm off-white, darker gold for readable links */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #fbfaf6;
+  --md-typeset-a-color: #9a6b00;
+  --md-footer-bg-color: var(--ink-2);
+  --md-footer-bg-color--dark: var(--ink);
+}
+
+/* Glassy header and tabs */
+.md-header {
+  background: rgba(11, 13, 20, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: none;
+  border-bottom: 1px solid var(--glass-line);
+}
+
+.md-tabs {
+  background: rgba(11, 13, 20, 0.85);
+  border-bottom: 1px solid var(--glass-line);
+}
+
+.md-header__title,
+.md-header__button.md-logo {
+  color: #fff;
+}
+
+.md-header__button.md-logo img {
+  height: 1.4rem;
+  border-radius: 0.3rem;
+}
+
+/* Site title links home */
+.md-header__home {
+  display: block;
+  color: inherit;
+}
+
+.md-header__home:hover,
+.md-header__home:focus {
+  color: var(--gold);
+}
+
+.md-header__topic:first-child {
+  font-weight: 700;
+}
+
+.md-tabs__link {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link--active,
+.md-tabs__item--active .md-tabs__link {
+  color: var(--gold);
+}
+
+/* Headings */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h1,
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  color: #fff;
+}
+
+/* Buttons: solid gold and glass outline */
+.md-typeset .md-button {
+  border-radius: 0.6rem;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  color: #fff;
+  font-weight: 600;
+}
+
+.md-typeset .md-button:hover {
+  border-color: var(--gold-line);
+  background: var(--gold-soft);
+  color: #fff;
+}
+
+.md-typeset .md-button--primary {
+  color: #1a1305;
+  background: linear-gradient(180deg, #e2b955, var(--gold));
+  border-color: var(--gold);
+  box-shadow: 0 8px 24px rgba(212, 168, 67, 0.25);
+}
+
+.md-typeset .md-button--primary:hover {
+  color: #1a1305;
+  background: linear-gradient(180deg, #f0c766, #dcb04c);
+  border-color: var(--gold-bright);
+}
+
+/* Callouts: glassy with a coloured edge */
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details {
+  background: var(--glass);
+  border-width: 1px;
+  border-radius: 0.6rem;
+}
+
+/* Tables */
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 0.6rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background: rgba(212, 168, 67, 0.08);
+  color: var(--gold);
+}
+
+/* ==========================================================
+   Home page hero
+   ========================================================== */
+.hero {
+  position: relative;
+  padding: 3rem 1.5rem 2.5rem;
+  margin: 0 0 2.5rem;
+  text-align: center;
+}
+
+/* Faint grid behind the hero */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--glass-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--glass-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  opacity: 0.6;
+}
+
+.md-typeset .hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.3rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--text);
+  font-size: 0.7rem;
+}
+
+.md-typeset .hero-badge:hover {
+  border-color: var(--gold-line);
+  color: #fff;
+}
+
+.hero-badge .tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.md-typeset .hero h1 {
+  margin: 0 0 1.2rem;
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.md-typeset .hero h1 .gold {
+  position: relative;
+  display: inline-block;
+  color: var(--gold);
+}
+
+/* Gold underline swoosh under the second line */
+.md-typeset .hero h1 .gold::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -0.12em;
+  height: 0.09em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold-bright) 60%, transparent);
+  transform: rotate(-1deg);
+}
+
+.md-typeset .hero h1 .headerlink {
+  display: none;
+}
+
+.md-typeset .hero p {
+  margin: 0 auto 1.6rem;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.md-typeset .hero p strong {
+  color: #fff;
+}
+
+.md-typeset .hero .md-button {
+  margin: 0.25rem;
+}
+
+.md-typeset ul.hero-checks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.4rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.md-typeset ul.hero-checks li {
+  margin: 0;
+}
+
+.md-typeset ul.hero-checks li::before {
+  content: "✓";
+  margin-right: 0.4rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Small gold label above section titles */
+.md-typeset .eyebrow {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.md-typeset .eyebrow + h2 {
+  margin-top: 0;
+}
+
+/* ==========================================================
+   Cards
+   ========================================================== */
+.md-typeset .grid.cards > ul > li {
+  border-radius: 0.8rem;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--gold-line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--gold-soft);
+  transform: translateY(-2px);
+}
+
+.md-typeset .grid.cards > ul > li hr {
+  border-color: var(--glass-line);
+}
+
+.md-typeset .grid.cards .twemoji {
+  color: var(--gold);
+}
+
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+.md-footer {
+  background: transparent;
+  border-top: 1px solid var(--glass-line);
+}
+
+.md-footer__inner {
+  background: transparent;
+}
+
+.md-footer-meta {
+  background: var(--ink-2);
+  border-top: 1px solid var(--glass-line);
+}
+
+.md-footer-meta .md-copyright {
+  width: 100%;
+  text-align: center;
+  padding: 0.8rem 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.4rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.7rem;
+}
+
+.md-footer-meta .footer-links a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.md-footer-meta .footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  font-size: 0.65rem;
+  color: rgba(156, 163, 175, 0.8);
+}
+
+.footer-sep {
+  margin: 0 0.5rem;
+  opacity: 0.4;
+}
+
+.md-footer-meta .footer-bottom a.footer-brand {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.md-footer-meta .footer-bottom a.footer-brand:hover {
+  text-decoration: underline;
+}
+
+/* Footer bottom line: copyright and brand as separate pieces */
+.footer-bottom > span.footer-part {
+  display: inline-block;
+}
+
+/* ==========================================================
+   Mobile
+   ========================================================== */
+@media screen and (max-width: 600px) {
+  .hero {
+    padding: 1.8rem 0.5rem 1.5rem;
+  }
+
+  .md-typeset .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .md-typeset .hero p {
+    font-size: 0.85rem;
+  }
+
+  .md-typeset .hero .md-button {
+    display: block;
+    margin: 0.5rem auto 0;
+    max-width: 18rem;
+    font-size: 0.8rem;
+  }
+
+  .footer-sep {
+    display: none;
+  }
+
+  .footer-bottom > span.footer-part {
+    display: block;
+  }
+}

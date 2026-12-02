@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/favicon-32.png' | url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ 'assets/apple-touch-icon.png' | url }}">
+  <meta name="theme-color" content="#0b0d14">
+{% endblock %}
+
+{#- Episode pages: set `youtube_id` in the front matter after the video is
+    published and the embedded player appears at the end of the page. -#}
+{% block content %}
+  {{ super() }}
+  {% if page.meta and page.meta.youtube_id %}
+    <section class="ox-video" aria-label="Watch the episode">
+      <p class="ox-eyebrow">Watch the episode</p>
+      <div class="ox-video__frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ page.meta.youtube_id }}"
+          title="{{ page.meta.title | e }}" loading="lazy" allowfullscreen
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

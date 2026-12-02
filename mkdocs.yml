@@ -1,0 +1,82 @@
+site_name: Oxelan
+site_description: Interactive study pages for every Oxelan YouTube video. Watch the video, then play with the numbers yourself.
+site_url: https://kusal-tharindu.github.io/oxelan-youtube/
+site_author: Kusal Tharindu
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - toc.follow
+    - content.code.copy
+
+copyright: "&copy; 2026 Oxelan. All rights reserved."
+
+extra_css:
+  - stylesheets/extra.css
+  - stylesheets/episode.css
+
+extra_javascript:
+  - javascripts/widgets.js
+  - javascripts/studio.js
+
+nav:
+  - Home: index.md
+  - Episodes:
+      - episodes/index.md
+      - "EP01 · FD Reality Check": episodes/ep01-fd-real-return.md
+      - "EP02 · Inflation, the Silent Thief": episodes/ep02-inflation.md
+      - "EP03 · Start at 25 vs 35": episodes/ep03-compounding.md
+      - "EP04 · Your Emergency Fund": episodes/ep04-emergency-fund.md
+      - "EP05 · Rs. 10,000 a Month": episodes/ep05-monthly-investing.md
+  # new-episode-nav
+  - About: about.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  generator: false
+  youtube_channel: https://www.youtube.com/@oxelan   # TODO: set your real channel URL
+  # Traffic tracking. Create a GA4 property, paste its ID, uncomment, and
+  # update docs/privacy.md (it currently says there is no analytics).
+  # analytics:
+  #   provider: google
+  #   property: G-XXXXXXXXXX
